@@ -8,7 +8,7 @@ export function Footer(): HTMLElement {
     h('div', { class: 'container site-footer__grid' },
       h('div', { class: 'site-footer__brand' },
         svg(icon, 'footer-icon spin-slow'),
-        h('p', { class: 'serif site-footer__claim' }, 'Uw project, van boven bekeken.'),
+        h('p', { class: 'serif site-footer__claim' }, 'Jouw project op een hoger niveau.'),
       ),
       h('div', {},
         h('p', { class: 'label' }, 'Contact'),

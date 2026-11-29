@@ -11,6 +11,20 @@ npm run build      # typecheck + production build in dist/
 npm run preview    # serve dist/ locally
 ```
 
+## Committing changes
+
+Run these commands from the repository root. Replace the example commit message with a short description of your changes.
+
+```bash
+git status
+git add .
+git commit -m "Update the homepage slogan"
+git pull --rebase
+git push
+```
+
+If Git says `nothing to commit`, there are no uncommitted changes; check `git status` to see whether your changes were already committed.
+
 ## Pages
 - `index.html`: home (hero, selected work, services, approach, CTA)
 - `diensten.html`: one block per service, with a video and a quote button
