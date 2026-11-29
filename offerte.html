@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offerte aanvragen · Droness</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body data-page="offerte">
+  <main>
+    <section class="page-intro container">
+      <p class="label">Offerte aanvragen</p>
+      <h1 class="serif page-intro__title">Vertel ons wat u nodig heeft.</h1>
+      <p class="page-intro__text">Hoe meer context, hoe correcter de offerte. Na uw aanvraag stellen we een kort Teams-gesprek voor.</p>
+    </section>
+
+    <section class="container">
+      <form id="quote-form" class="form" novalidate>
+        <fieldset class="form__group">
+          <legend class="label">01 · Over u</legend>
+          <div class="form__grid">
+            <div class="field">
+              <label for="name">Naam *</label>
+              <input id="name" name="name" autocomplete="name" required />
+              <p class="field__error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">E-mail *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+              <p class="field__error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Telefoon</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+              <p class="field__error" id="phone-error"></p>
+            </div>
+            <div class="field">
+              <label for="company">Bedrijf</label>
+              <input id="company" name="company" autocomplete="organization" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="label">02 · De opdracht</legend>
+          <div class="form__grid">
+            <div class="field">
+              <label for="service">Gewenste dienst *</label>
+              <select id="service" name="service" required>
+                <option value="">Kies een dienst</option>
+              </select>
+              <p class="field__error" id="service-error"></p>
+            </div>
+            <div class="field">
+              <span class="field__label" id="output-label">Wat heeft u nodig? *</span>
+              <div class="choices" role="radiogroup" aria-labelledby="output-label">
+                <label class="choice"><input type="radio" name="output" value="foto" checked /> <span>Foto's</span></label>
+                <label class="choice"><input type="radio" name="output" value="video" /> <span>Video</span></label>
+                <label class="choice"><input type="radio" name="output" value="beide" /> <span>Beide</span></label>
+              </div>
+            </div>
+            <div class="field field--full" id="frequency-field" hidden>
+              <span class="field__label" id="frequency-label">Hoe vaak moeten we vliegen? *</span>
+              <div class="choices" role="radiogroup" aria-labelledby="frequency-label">
+                <label class="choice"><input type="radio" name="frequency" value="eenmalig" /> <span>Eenmalig</span></label>
+                <label class="choice"><input type="radio" name="frequency" value="wekelijks" /> <span>Wekelijks</span></label>
+                <label class="choice"><input type="radio" name="frequency" value="maandelijks" /> <span>Maandelijks</span></label>
+                <label class="choice"><input type="radio" name="frequency" value="per-fase" /> <span>Per bouwfase</span></label>
+              </div>
+              <p class="field__error" id="frequency-error"></p>
+            </div>
+            <div class="field field--full">
+              <span class="field__label" id="usage-label">Waarvoor gebruikt u de beelden? *</span>
+              <div class="choices" role="group" aria-labelledby="usage-label">
+                <label class="choice"><input type="checkbox" name="usage" value="website" /> <span>Website</span></label>
+                <label class="choice"><input type="checkbox" name="usage" value="social" /> <span>Sociale media</span></label>
+                <label class="choice"><input type="checkbox" name="usage" value="verkoop" /> <span>Verkoop- of verhuuradvertentie</span></label>
+                <label class="choice"><input type="checkbox" name="usage" value="presentatie" /> <span>Presentatie of wedstrijd</span></label>
+                <label class="choice"><input type="checkbox" name="usage" value="documentatie" /> <span>Werfdocumentatie</span></label>
+                <label class="choice"><input type="checkbox" name="usage" value="anders" /> <span>Anders</span></label>
+              </div>
+              <p class="field__error" id="usage-error"></p>
+            </div>
+            <div class="field">
+              <label for="location">Locatie van de opname *</label>
+              <input id="location" name="location" placeholder="Gemeente of adres" />
+              <p class="field__error" id="location-error"></p>
+            </div>
+            <div class="field">
+              <label for="timing">Gewenste periode of deadline</label>
+              <input id="timing" name="timing" placeholder="Bv. voor eind maart" />
+            </div>
+            <div class="field">
+              <label for="budget">Budgetindicatie</label>
+              <select id="budget" name="budget">
+                <option value="">Nog geen idee</option>
+                <option value="<500">Minder dan € 500</option>
+                <option value="500-1000">€ 500 – 1.000</option>
+                <option value="1000-2500">€ 1.000 – 2.500</option>
+                <option value=">2500">Meer dan € 2.500</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="label">03 · Uw project</legend>
+          <div class="field field--full">
+            <label for="message">Beschrijf kort uw project *</label>
+            <textarea id="message" name="message" rows="6" placeholder="Wat moet er in beeld komen? Is er iets waar we rekening mee moeten houden, zoals toegang, hoogte of buren?"></textarea>
+            <p class="field__hint"><span id="message-count">0</span> tekens (minstens 20)</p>
+            <p class="field__error" id="message-error"></p>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" id="consent" />
+            <span>Ik ga ermee akkoord dat Droness mijn gegevens gebruikt om deze aanvraag te beantwoorden. *</span>
+          </label>
+          <p class="field__error" id="consent-error"></p>
+        </fieldset>
+
+        <div class="form__submit">
+          <button class="btn btn--solid" type="submit" id="submit">Aanvraag versturen</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="success" id="success" hidden tabindex="-1">
+        <p class="label">Aanvraag ontvangen · <span id="success-id"></span></p>
+        <h2 class="serif">Bedankt. We bekijken uw aanvraag en sturen binnen twee werkdagen een voorstel voor een Teams-gesprek.</h2>
+        <a class="btn" href="/portfolio.html">Bekijk ondertussen ons werk</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/offerte.ts"></script>
+</body>
+</html>

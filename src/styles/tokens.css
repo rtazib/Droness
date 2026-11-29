@@ -1,0 +1,38 @@
+/*
+  Design tokens: the only place where colors, fonts and spacing are defined.
+  React/Angular later reuse this file as is.
+*/
+:root {
+  /* Color: monochrome like the logo and the references, plus ONE accent */
+  --c-bg: #faf9f6;        /* warm off-white (OODA) instead of hard white: calmer for the eyes */
+  --c-surface: #f1efea;   /* subtle sections */
+  --c-ink: #111214;       /* near black for headings and buttons */
+  --c-text: #3f4144;      /* body text: slightly softer than ink */
+  --c-muted: #6c6c6c;     /* labels, meta (bogdan) */
+  --c-line: #e2dfd8;      /* dividers */
+  --c-accent: #ff4f00;    /* international orange: aviation signal color. Never for long text (contrast) */
+
+  /* Typography */
+  --f-serif: 'Instrument Serif', 'Times New Roman', serif;   /* display: like Self Modern / News Plantin */
+  --f-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; /* body + wide uppercase like the logo */
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;       /* small labels, like OODA */
+
+  --fs-label: 0.75rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --fs-h1: clamp(2.75rem, 1.5rem + 5.5vw, 6.5rem);
+
+  /* Spacing and layout */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(5rem, 3rem + 6vw, 9rem);
+  --container: 1360px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --header-h: 72px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
