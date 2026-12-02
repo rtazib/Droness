@@ -1216,6 +1216,10 @@ background-color: #f1efea;    color: #111214;
         flex-direction: column;
         justify-content: center; /* verticaal in het midden */
         padding: 3.2rem 0; /* compact: alles past zonder scrollen */
+        /* Midden van het SCHERM i.p.v. midden van main: links evenveel ruimte bijzetten als de
+           zijbalk rechts breed is (42rem). Is het scherm te smal, dan krimpt die ruimte
+           (clamp: minstens 0, hoogstens 42rem), zodat het formulier nooit onder de zijbalk schuift. */
+        padding-left: clamp(0rem, 100vw - 108rem, 42rem);
     }
 
     .contact-pagina .page-intro {
