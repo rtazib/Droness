@@ -1,21 +1,195 @@
-<!doctype html>
-<html lang="nl-BE">
+<!DOCTYPE html>
+<html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diensten · Droness</title>
-  <meta name="description" content="Drone-opnames voor vastgoed, (ver)bouw en architectuur. Per dienst een korte video met wat we aanbieden." />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service · Droness</title>
+    <meta name="description" content="Drone-opnames voor bouwvooruitgang, vastgoed, inspectie en andere opdrachten.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono&family=Instrument+Serif&display=swap">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="diensten">
-  <main>
-    <section class="page-intro container">
-      <p class="label">Diensten</p>
-      <h1 class="serif page-intro__title">Voor wie we vliegen en wat u krijgt.</h1>
-      <nav class="anchor-nav" id="anchor-nav" aria-label="Spring naar dienst"></nav>
-    </section>
-    <section class="container" id="services"></section>
-  </main>
-  <script type="module" src="/src/pages/diensten.ts"></script>
+<body>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a href="index.html" class="site-header__logo">
+                <img src="afbeeldingen/logo/droness-logo.svg" alt="Droness, naar de homepagina">
+            </a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+                <ul class="nav__list">
+                    <li><a href="index.html#portfolio" class="nav__link">Portfolio</a></li>
+                    <li><a href="diensten.html" class="nav__link actief" aria-current="page">Service</a></li>
+                    <li><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+                <a href="offerte.html" class="btn btn--solid nav__cta">Offerte aanvragen</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro container">
+            <h1 class="label">Service</h1>
+            <!-- Tabs: data-tab zegt welk paneel (id) de knop toont (js/diensten.js) -->
+            <div class="tabs" role="tablist" aria-label="Kies een dienst">
+                <button class="tab actief" type="button" role="tab" aria-selected="true" data-tab="bouwvooruitgang">Bouwvooruitgang</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-tab="vastgoed">Vastgoed</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inspectie">Inspectie</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-tab="andere">Andere</button>
+            </div>
+        </section>
+
+        <section class="container">
+            <!-- Elk paneel: links info over de dienst, rechts foto's van de dienst -->
+            <article class="tabpaneel" id="bouwvooruitgang" role="tabpanel">
+                <div>
+                    <h2 class="serif tabpaneel__title">Bouwvooruitgang</h2>
+                    <p class="tabpaneel__tagline">Volg uw werf vanuit de lucht, van de eerste graafwerken tot de oplevering.</p>
+                    <div class="tabpaneel__cols">
+                        <div>
+                            <h3 class="label">Voor wie</h3>
+                            <ul class="list">
+                                <li>Aannemers</li>
+                                <li>Bouwheren en projectontwikkelaars</li>
+                                <li>Architecten die een werf opvolgen</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="label">Wat u krijgt</h3>
+                            <ul class="list">
+                                <li>Vaste camerastandpunten, zodat u de voortgang kunt vergelijken</li>
+                                <li>Eenmalig of terugkerend: wekelijks, maandelijks of per bouwfase</li>
+                                <li>Timelapse-video bij de oplevering</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a class="btn" href="offerte.html?dienst=bouwvooruitgang">Offerte voor bouwvooruitgang</a>
+                </div>
+                <div class="tabpaneel__fotos">
+                    <img class="bw" src="afbeeldingen/diensten/bouw-poster.jpg" alt="Werf vanuit de lucht" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p02.jpg" alt="Werfopvolging fase 2, Kapellen" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p10.jpg" alt="Nieuwbouw kantoor, Wommelgem" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p06.jpg" alt="Renovatie dak, Ekeren" loading="lazy">
+                </div>
+            </article>
+
+            <!-- class "verborgen": JavaScript toont dit paneel pas als je op de tab klikt -->
+            <article class="tabpaneel verborgen" id="vastgoed" role="tabpanel">
+                <div>
+                    <h2 class="serif tabpaneel__title">Vastgoed</h2>
+                    <p class="tabpaneel__tagline">Een woning of project verkoopt beter wanneer je de ligging ziet.</p>
+                    <div class="tabpaneel__cols">
+                        <div>
+                            <h3 class="label">Voor wie</h3>
+                            <ul class="list">
+                                <li>Vastgoedmakelaars</li>
+                                <li>Projectontwikkelaars</li>
+                                <li>Particuliere verkopers</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="label">Wat u krijgt</h3>
+                            <ul class="list">
+                                <li>Luchtfoto's van pand, perceel en omgeving</li>
+                                <li>Korte video voor de advertentie en sociale media</li>
+                                <li>Bewerkte beelden binnen 5 werkdagen</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a class="btn" href="offerte.html?dienst=vastgoed">Offerte voor vastgoed</a>
+                </div>
+                <div class="tabpaneel__fotos">
+                    <img class="bw" src="afbeeldingen/diensten/vastgoed-poster.jpg" alt="Woning en omgeving vanuit de lucht" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p01.jpg" alt="Woonproject, Antwerpen" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p03.jpg" alt="Villa in het groen, Brasschaat" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p09.jpg" alt="Kavel met bos, Essen" loading="lazy">
+                </div>
+            </article>
+
+            <article class="tabpaneel verborgen" id="inspectie" role="tabpanel">
+                <div>
+                    <h2 class="serif tabpaneel__title">Inspectie</h2>
+                    <p class="tabpaneel__tagline">Daken, gevels en zonnepanelen bekijken zonder stelling of hoogwerker.</p>
+                    <div class="tabpaneel__cols">
+                        <div>
+                            <h3 class="label">Voor wie</h3>
+                            <ul class="list">
+                                <li>Eigenaars en syndici</li>
+                                <li>Dakwerkers en aannemers</li>
+                                <li>Verzekeraars en experts</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="label">Wat u krijgt</h3>
+                            <ul class="list">
+                                <li>Scherpe detailfoto's van moeilijk bereikbare plaatsen</li>
+                                <li>Een overzicht van schade aan dak, goten en schoorsteen</li>
+                                <li>Beelden die u meteen kunt doorsturen</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a class="btn" href="offerte.html?dienst=andere">Offerte voor inspectie</a>
+                </div>
+                <!-- TODO: echte inspectiefoto's toevoegen, dit zijn voorbeeldbeelden -->
+                <div class="tabpaneel__fotos">
+                    <img class="bw" src="afbeeldingen/portfolio/p06.jpg" alt="Dak van dichtbij bekeken" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p07.jpg" alt="Appartementsgebouw vanuit de lucht" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p05.jpg" alt="Daken in de stad" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p08.jpg" alt="Dak van een hoeve" loading="lazy">
+                </div>
+            </article>
+
+            <article class="tabpaneel verborgen" id="andere" role="tabpanel">
+                <div>
+                    <h2 class="serif tabpaneel__title">Andere</h2>
+                    <p class="tabpaneel__tagline">Bedrijfsfoto's en -video's, architectuur en opdrachten op maat.</p>
+                    <div class="tabpaneel__cols">
+                        <div>
+                            <h3 class="label">Voor wie</h3>
+                            <ul class="list">
+                                <li>Bedrijven met een opvallende site</li>
+                                <li>Architectenbureaus en ontwerpers</li>
+                                <li>Organisatoren van evenementen</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="label">Wat u krijgt</h3>
+                            <ul class="list">
+                                <li>Luchtbeelden van uw bedrijf voor website en sociale media</li>
+                                <li>Architectuurbeelden op het beste licht van de dag</li>
+                                <li>Iets anders in gedachten? Vraag het gerust.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a class="btn" href="offerte.html?dienst=andere">Offerte aanvragen</a>
+                </div>
+                <div class="tabpaneel__fotos">
+                    <img class="bw" src="afbeeldingen/diensten/architectuur-poster.jpg" alt="Gebouw vanuit de lucht" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p04.jpg" alt="Paviljoen, Schoten" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p05.jpg" alt="Stadsvernieuwing, Antwerpen" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p08.jpg" alt="Hoeve, Kalmthout" loading="lazy">
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <a href="index.html" class="site-footer__logo">
+                <img src="afbeeldingen/logo/droness-logo.svg" alt="Droness, naar de homepagina">
+            </a>
+            <ul class="site-footer__gegevens">
+                <li><span class="label">Nummer</span> <a href="tel:+32465447489">+32 465 44 74 89</a></li>
+                <li><span class="label">Mail</span> <a href="mailto:sapalosebastien@gmail.com">sapalosebastien@gmail.com</a></li>
+                <!-- Btw-nummer komt later: <li><span class="label">Btw</span> BE 0000.000.000</li> -->
+                <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/s%C3%A9bastien-sapalo-0b693a342" target="_blank" rel="noopener">Sébastien Sapalo</a></li>
+            </ul>
+            <a href="offerte.html" class="btn btn--solid">Offerte aanvragen</a>
+        </div>
+    </footer>
+
+    <script src="js/algemeen.js"></script>
+    <script src="js/diensten.js"></script>
 </body>
 </html>

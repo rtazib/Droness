@@ -1,55 +1,574 @@
 <!doctype html>
-<html lang="nl-BE">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Droness · Drone-opnames voor vastgoed, bouw en architectuur</title>
-  <meta name="description" content="Droness maakt luchtfoto's en drone-video's voor vastgoed, (ver)bouwprojecten en architectuur in de regio Antwerpen." />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-</head>
-<body data-page="home">
-  <main>
-    <section class="hero container">
-      <p class="label label--dot" data-reveal>Drone-opnames · Antwerpen</p>
-      <h1 class="hero__title serif">
-        <span id="typed" data-text="Jouw project op een hoger niveau.">Jouw project op een hoger niveau.</span><span class="caret" aria-hidden="true"></span>
-      </h1>
-      <div class="hero__foot" data-reveal>
-        <p class="hero__intro">Luchtfoto's en video voor vastgoed, (ver)bouw en architectuur. Rustige beelden die tonen wat er echt toe doet: de ligging, de schaal en het ontwerp.</p>
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="/offerte.html">Offerte aanvragen</a>
-          <a class="btn" href="/portfolio.html">Bekijk portfolio</a>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Droness · Drone-opnames voor bouw, vastgoed en inspectie</title>
+    <meta
+      name="description"
+      content="Droness maakt luchtfoto's en drone-video's voor bouwvooruitgang, vastgoed en inspecties in de regio Antwerpen."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- Web fonts uit de cloud: Google Fonts (les 4) -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono&family=Instrument+Serif&display=swap"
+    />
+    <!-- Externe stylesheet (les 2) -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="site-header__logo">
+          <img
+            src="afbeeldingen/logo/droness-logo.svg"
+            alt="Droness, naar de homepagina"
+          />
+        </a>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+          <ul class="nav__list">
+            <li><a href="#portfolio" class="nav__link">Portfolio</a></li>
+            <li><a href="diensten.html" class="nav__link">Service</a></li>
+            <li><a href="contact.html" class="nav__link">Contact</a></li>
+          </ul>
+          <a href="offerte.html" class="btn btn--solid nav__cta"
+            >Offerte aanvragen</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Slogan -->
+      <section class="hero container">
+        <h1 class="hero__title serif">
+          <!-- JavaScript typt eerst deel 1, daarna deel 2 (letter per letter) -->
+          <!-- Deel 2 staat in .hero__hoger: iets hoger, "op een hoger niveau" -->
+          <span id="getypt-1" data-tekst="Jouw project">Jouw project</span>
+          <span class="hero__hoger"
+            ><span id="getypt-2" data-tekst="op een hoger niveau."
+              >op een hoger niveau.</span
+            ></span
+          ><span class="caret" aria-hidden="true"></span>
+        </h1>
+      </section>
+
+      <!-- 2. Foto's in accordeonstijl: zwart-wit, de open foto in kleur (js/home.js) -->
+      <section class="container opduiken" aria-label="Onze diensten in beeld">
+        <div class="accordeon">
+          <div class="accordeon__item open">
+            <img
+              src="afbeeldingen/diensten/angola-stadium.jpg"
+              alt="Werf vanuit de lucht"
+            />
+          </div>
+          <div class="accordeon__item">
+            <img
+              src="afbeeldingen/diensten/atletiekpisten.jpg"
+              alt="Woning en omgeving vanuit de lucht"
+            />
+          </div>
+          <div class="accordeon__item">
+            <img
+              src="afbeeldingen/diensten/dragons-01.jpg"
+              alt="Dak van dichtbij bekeken"
+            />
+          </div>
+          <div class="accordeon__item">
+            <img
+              src="afbeeldingen/diensten/dragons-02.jpg"
+              alt="Gebouw vanuit de lucht"
+            />
+          </div>
         </div>
+      </section>
+
+      <!-- 3. Over ons: kort wat Droness doet -->
+      <section class="container about" id="over-ons">
+        <p class="label">Over ons</p>
+        <div class="about__inhoud">
+          <h2 class="serif about__title">
+            Wij brengen jouw project in beeld, vanuit de lucht.
+          </h2>
+          <div class="about__tekst">
+            <p>
+              Droness maakt luchtfoto's en -video's met de drone voor bouw,
+              vastgoed, inspectie en architectuur. We volgen werven op van de
+              eerste graafwerken tot de oplevering, tonen een woning samen met
+              haar ligging en bekijken daken en gevels zonder stelling of
+              hoogwerker.
+            </p>
+            <p>
+              Je krijgt bewerkte beelden die je meteen kunt gebruiken: in je
+              werfverslag, je advertentie of op je website.
+            </p>
+            <a href="diensten.html" class="btn">Bekijk onze diensten</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Portfolio: klik op een foto om ze groot te bekijken (js/lightbox.js) -->
+      <section class="container container--breed section" id="portfolio">
+        <h2 class="serif section__title">Portfolio</h2>
+        <!-- Nieuwe foto: kopieer een <article> en pas src, alt, aria-label, categorie en naam aan.
+             Een locatie zet je in <span class="card__plaats"> (haal de commentaartekens weg).
+             Vorm: "card" = vierkant, "card card--breed" = 2 breed, "card card--hoog" = 2 hoog,
+             "card card--groot" = 2 breed en 2 hoog. Het raster is vast (computer 8 x 5 vakjes,
+             gsm 4 x 10). Zet je foto's bij of weg, pas dan in css/style.css bij .gallery
+             het aantal rijen en de aspect-ratio aan. -->
+        <div class="gallery">
+          <article class="card card--groot">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Kasteel">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p07.jpg"
+                  alt="Kasteel vanuit de lucht"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Erfgoed</span>
+              <span class="card__naam">Kasteel</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--hoog">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Parkdreef">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p08.jpg"
+                  alt="Dreef in een park"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Park</span>
+              <span class="card__naam">Parkdreef</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Tribunes">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p05.jpg"
+                  alt="Tribunes van een stadion"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Stadion</span>
+              <span class="card__naam">Tribunes</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--breed">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Eiland vanuit de lucht">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p01.jpg"
+                  alt="Eiland vanuit de lucht"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Landschap</span>
+              <span class="card__naam">Eiland vanuit de lucht</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Eiland bij schemering">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p02.jpg"
+                  alt="Eiland bij schemering"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Landschap</span>
+              <span class="card__naam">Eiland bij schemering</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--hoog">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Tennisvelden en sporthal">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p12.jpg"
+                  alt="Tennisvelden en sporthal"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportclub</span>
+              <span class="card__naam">Tennisvelden en sporthal</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Kasteel en park">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p09.jpg"
+                  alt="Kasteel en park"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Erfgoed</span>
+              <span class="card__naam">Kasteel en park</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Gravelvelden">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p11.jpg"
+                  alt="Gravelvelden van een tennisclub"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportclub</span>
+              <span class="card__naam">Gravelvelden</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--groot">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Voetbalveld">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p16.jpg"
+                  alt="Voetbalveld van boven"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportterrein</span>
+              <span class="card__naam">Voetbalveld</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Clubhuis tennisclub">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p13.jpg"
+                  alt="Clubhuis van een tennisclub"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportclub</span>
+              <span class="card__naam">Clubhuis tennisclub</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--breed">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Tennisclub">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p10.jpg"
+                  alt="Tennisclub van boven"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportclub</span>
+              <span class="card__naam">Tennisclub</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Atletiekpiste met tribune">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p15.jpg"
+                  alt="Atletiekpiste met tribune"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportterrein</span>
+              <span class="card__naam">Atletiekpiste met tribune</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Voetbalveld en piste">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p17.jpg"
+                  alt="Voetbalveld en piste"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportterrein</span>
+              <span class="card__naam">Voetbalveld en piste</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Landhuis">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p19.jpg"
+                  alt="Landhuis vanuit de lucht"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Residentieel</span>
+              <span class="card__naam">Landhuis</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--groot">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Stadion en parking">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p04.jpg"
+                  alt="Stadion en parking"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Stadion</span>
+              <span class="card__naam">Stadion en parking</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--hoog">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Atletiekpiste">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p03.jpg"
+                  alt="Atletiekpiste in een stadion"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Stadion</span>
+              <span class="card__naam">Atletiekpiste</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--hoog">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Tribune aan de piste">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p18.jpg"
+                  alt="Tribune aan een atletiekpiste"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportterrein</span>
+              <span class="card__naam">Tribune aan de piste</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Stadion bij avond">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p06.jpg"
+                  alt="Stadion bij avond"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Stadion</span>
+              <span class="card__naam">Stadion bij avond</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--breed">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Hockeyveld">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p22.jpg"
+                  alt="Hockeyveld van boven"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportterrein</span>
+              <span class="card__naam">Hockeyveld</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Clubhuis hockeyclub">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p20.jpg"
+                  alt="Clubhuis van een hockeyclub"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportclub</span>
+              <span class="card__naam">Clubhuis hockeyclub</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Hockeyclub">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p21.jpg"
+                  alt="Hockeyclub in het bos"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportclub</span>
+              <span class="card__naam">Hockeyclub</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card card--breed">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Atletiekpiste en voetbalveld">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p14.jpg"
+                  alt="Atletiekpiste en voetbalveld"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportterrein</span>
+              <span class="card__naam">Atletiekpiste en voetbalveld</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+          <article class="card">
+            <button class="card__open" type="button" aria-label="Foto groot bekijken: Hockeyvelden in het bos">
+              <span class="card__media"
+                ><img
+                  class="bw"
+                  src="afbeeldingen/portfolio/p23.jpg"
+                  alt="Hockeyvelden in het bos"
+                  loading="lazy"
+              /></span>
+            </button>
+            <div class="card__info">
+              <span class="card__categorie">Sportterrein</span>
+              <span class="card__naam">Hockeyvelden in het bos</span>
+              <!-- <span class="card__plaats">Locatie</span> -->
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox: verborgen tot je op een foto klikt (js/lightbox.js) -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-label="Foto bekijken"
+    >
+      <div class="lightbox__bar">
+        <span class="label" id="lightbox-teller"></span>
+        <button
+          class="lightbox__close label"
+          id="lightbox-sluiten"
+          type="button"
+        >
+          Sluiten ×
+        </button>
       </div>
-    </section>
-
-    <section id="strip" aria-label="Geselecteerd werk"></section>
-
-    <section class="container section">
-      <div class="section__head" data-reveal>
-        <p class="label">Diensten</p>
-        <h2 class="serif section__title">Drie diensten, één aanpak.</h2>
+      <div class="lightbox__stage">
+        <button
+          class="lightbox__btn"
+          id="lightbox-vorige"
+          type="button"
+          aria-label="Vorige foto"
+        >
+          ←
+        </button>
+        <img
+          class="lightbox__img"
+          id="lightbox-foto"
+          src="afbeeldingen/portfolio/p01.jpg"
+          alt=""
+        />
+        <button
+          class="lightbox__btn"
+          id="lightbox-volgende"
+          type="button"
+          aria-label="Volgende foto"
+        >
+          →
+        </button>
       </div>
-      <ol class="service-list" id="service-list"></ol>
-    </section>
+    </div>
 
-    <section class="container section approach" data-reveal>
-      <p class="label">Werkwijze</p>
-      <ol class="steps">
-        <li><span class="label">01</span><h3>Aanvraag</h3><p>U vertelt wat u nodig heeft en waarvoor.</p></li>
-        <li><span class="label">02</span><h3>Gesprek</h3><p>We bespreken de opdracht kort via Teams en u ontvangt een offerte op maat.</p></li>
-        <li><span class="label">03</span><h3>Vlucht</h3><p>We plannen de vlucht op het juiste licht en volgens de regels.</p></li>
-        <li><span class="label">04</span><h3>Levering</h3><p>U ontvangt de bewerkte beelden, klaar voor gebruik.</p></li>
-      </ol>
-    </section>
-
-    <section class="cta-band">
-      <div class="container cta-band__inner" data-reveal>
-        <h2 class="serif">Heeft u een project in gedachten?</h2>
-        <a class="btn btn--light" href="/offerte.html">Offerte aanvragen</a>
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <a href="index.html" class="site-footer__logo">
+          <img
+            src="afbeeldingen/logo/droness-logo.svg"
+            alt="Droness, naar de homepagina"
+          />
+        </a>
+        <!-- TODO: echte gegevens invullen (in de footer van ELKE pagina) -->
+        <ul class="site-footer__gegevens">
+          <li>
+            <span class="label">Nummer</span>
+            <a href="tel:+32465447489">+32 465 44 74 89</a>
+          </li>
+          <li>
+            <span class="label">Mail</span>
+            <a href="mailto:sapalosebastien@gmail.com">sapalosebastien@gmail.com</a>
+          </li>
+          <!-- Btw-nummer komt later: <li><span class="label">Btw</span> BE 0000.000.000</li> -->
+          <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/s%C3%A9bastien-sapalo-0b693a342" target="_blank" rel="noopener">Sébastien Sapalo</a></li>
+        </ul>
+        <a href="offerte.html" class="btn btn--solid">Offerte aanvragen</a>
       </div>
-    </section>
-  </main>
-  <script type="module" src="/src/pages/home.ts"></script>
-</body>
+    </footer>
+
+    <!-- JavaScript onderaan: de HTML is dan al geladen -->
+    <script src="js/algemeen.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script src="js/home.js"></script>
+  </body>
 </html>

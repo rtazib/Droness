@@ -1,0 +1,1161 @@
+/*
+  DRONESS – stylesheet (één externe stylesheet voor alle pagina's, les 2)
+
+  Opbouw van dit bestand:
+    1. Lettertypes en basis (reset, box-sizing, rem-truc)
+    2. Herbruikbare classes (container, label, knoppen, ...)
+    3. Onderdelen per pagina (header, home, service, formulieren, footer)
+    4. Animaties (@keyframes)
+    5. Media queries: ONDERAAN, mobile first met min-width (les 6)
+
+  Kleurenpalet (overal dezelfde waarden gebruiken):
+    #faf9f6  achtergrond (warm gebroken wit)
+    #f1efea  lichte vlakken
+    #111214  bijna zwart: titels, knoppen, lijnen
+    #3f4144  lopende tekst
+    #6c6c6c  labels, grijze tekst
+    #e2dfd8  dunne scheidingslijnen
+    Geen kleuren: alle accenten (hover, focus, foutmeldingen) zijn zwart of wit.
+*/
+
+
+/* ==========================================================
+   1. BASIS
+   ========================================================== */
+
+/* De rem-truc uit les 2: 62.5% van 16px = 10px, dus 1rem = 10px */
+:root {
+    font-size: 62.5%;
+}
+
+/* Box model uit les 3: width = de volledige zichtbare breedte */
+html {
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* (extra) vloeiend scrollen naar #ankers */
+    scroll-padding-top: 8rem; /* (extra) een #anker verdwijnt niet onder de vaste header */
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    padding-top: 7.2rem; /* ruimte voor de vaste (fixed) header */
+    background-color: #faf9f6;
+    color: #3f4144;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.7rem;
+    line-height: 1.6;
+
+    /* Flexbox (les 9): de footer blijft onderaan, ook op een korte pagina */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    color: #111214;
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+p {
+    margin: 0 0 1.6rem;
+}
+
+img, video {
+    display: block;
+    max-width: 100%; /* flexibele afbeeldingen (les 6) */
+}
+
+a {
+    color: inherit;
+}
+
+/* Best practice uit les 8: formulieren krijgen hetzelfde lettertype */
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: 100%;
+    color: inherit;
+}
+
+a:focus, button:focus {
+    outline: 0.2rem solid #111214;
+    outline-offset: 0.3rem;
+}
+
+
+/* ==========================================================
+   2. HERBRUIKBARE CLASSES
+   ========================================================== */
+
+/* Gecentreerde kolom met een maximale breedte (margin auto, les 3) */
+.container {
+    width: 100%;
+    max-width: 136rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section {
+    padding: 8rem 0;
+}
+
+.serif {
+    font-family: "Instrument Serif", "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+/* Klein grijs label in hoofdletters, zoals het DRONESS-logo */
+.label {
+    margin: 0 0 1.6rem;
+    color: #6c6c6c;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.2rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Foto's in zwart-wit (extra: filter). Bij hover komt de kleur terug. */
+.bw {
+    filter: grayscale(1);
+    transition: filter 0.6s;
+}
+
+.bw:hover {
+    filter: grayscale(0);
+}
+
+/* Lijst zonder bolletjes, met lijntjes tussen de items */
+.list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.list li {
+    padding: 0.9rem 0;
+    border-top: 0.1rem solid #e2dfd8;
+}
+
+.list li:last-child {
+    border-bottom: 0.1rem solid #e2dfd8;
+}
+
+/* JavaScript zet of verwijdert deze class (classList, les 13) */
+.verborgen {
+    display: none;
+}
+
+/* Elementen die zachtjes verschijnen bij het laden (animatie, les 8) */
+.opduiken {
+    animation-name: opduiken;
+    animation-duration: 0.8s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+
+/* ---------- Knoppen ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 1.5rem 2.2rem;
+    border: 0.1rem solid #111214;
+    background-color: transparent;
+    color: #111214;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+/* Pijltje achter elke knop */
+.btn:after {
+    content: "→";
+    margin-left: 1rem;
+    font-family: "IBM Plex Mono", monospace;
+    transition: transform 0.25s;
+}
+
+.btn:hover {
+    background-color: #111214;
+    color: #faf9f6;
+}
+
+.btn:hover:after {
+    transform: translateX(0.4rem);
+}
+
+.btn--solid {
+    background-color: #111214;
+    color: #faf9f6;
+}
+
+/* Hover: omgekeerd, witte knop met zwarte tekst en rand */
+.btn--solid:hover {
+    background-color: #faf9f6;
+    border-color: #111214;
+    color: #111214;
+}
+
+
+/* ==========================================================
+   3. ONDERDELEN
+   ========================================================== */
+
+/* ---------- Header: logo | Service, Contact | Offerte (position fixed, les 6) ---------- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    background-color: rgba(250, 249, 246, 0.95);
+    border-bottom: 0.1rem solid #e2dfd8;
+}
+
+.site-header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 7.2rem;
+}
+
+.site-header__logo {
+    width: 15rem;
+}
+
+.nav__toggle {
+    padding: 0.8rem 1.4rem;
+    border: 0.1rem solid #111214;
+    background-color: transparent;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+/* Mobiel: het menu is verborgen en klapt open over het hele scherm */
+.nav {
+    display: none;
+    position: fixed;
+    top: 7.2rem;
+    bottom: 0; /* het menu loopt tot onderaan het scherm, hoe hoog dat ook is */
+    left: 0;
+    width: 100%;
+    padding: 4rem 2rem;
+    overflow-y: auto; /* (extra) op een laag scherm kan je in het menu scrollen */
+    background-color: #faf9f6;
+}
+
+/* JavaScript zet de class "nav-open" op body (classList.toggle) */
+/* "geen-scroll" komt op body zolang de lightbox open is */
+.nav-open, .geen-scroll {
+    overflow: hidden;
+}
+
+.nav-open .nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4rem;
+}
+
+.nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.nav__link {
+    color: #111214;
+    font-family: "Instrument Serif", "Times New Roman", serif;
+    font-size: 4rem;
+    text-decoration: none;
+}
+
+/* Lijntje onder de link van de huidige pagina */
+.nav__link.actief {
+    border-bottom: 0.2rem solid black;
+}
+
+
+/* ---------- Home: slogan ---------- */
+.hero {
+    /* enkel boven en onder: links en rechts gebruikt de hero de padding van .container,
+       zo begint "Jouw project" precies op dezelfde lijn als de eerste foto */
+    padding-top: 2.4rem;
+    padding-bottom: 1.6rem;
+}
+
+.hero__title {
+    margin: 0;
+    padding-top: 0.7em; /* ruimte voor het deel dat hoger staat */
+    font-size: 9vw; /* vw = % van de schermbreedte: de slogan past altijd op het scherm */
+}
+
+/* "op een hoger niveau." staat letterlijk iets hoger (position relative, les 6) */
+.hero__hoger {
+    position: relative;
+    top: -0.55em;
+}
+
+/* Knipperende cursor na de getypte tekst */
+.caret {
+    display: inline-block;
+    width: 0.02em;
+    height: 0.85em;
+    margin-left: 0.06em;
+    background-color: black;
+    animation-name: knipperen;
+    animation-duration: 1s;
+    animation-timing-function: steps(1);
+    animation-iteration-count: infinite;
+}
+
+
+/* ---------- Home: foto's in accordeonstijl (zoals ooda.eu) ---------- */
+/* Mobiel: de foto's liggen onder elkaar, de open foto is hoger */
+.accordeon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.accordeon__item {
+    height: 10vh; /* vh = % van de schermhoogte */
+    overflow: hidden;
+    background-color: #111214;
+    cursor: pointer;
+    transition: height 0.6s, flex-grow 0.6s;
+}
+
+.accordeon__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* (extra) foto vult het kader zonder te vervormen */
+}
+
+/* JavaScript zet de class "open" op de foto waar je over gaat */
+.accordeon__item.open {
+    height: 40vh;
+}
+
+.accordeon__item.open img {
+    filter: grayscale(0);
+}
+
+
+/* ---------- Home: portfolio ---------- */
+.section__title {
+    margin-bottom: 4.8rem;
+    font-size: 2.4rem;
+}
+
+/* De portfolio mag breder dan 136rem: de foto's groeien mee met het scherm */
+.container--breed {
+    max-width: none;
+}
+
+/* Mobiel: een vast raster van 4 kolommen x 10 rijen, zonder gaten.
+   aspect-ratio 4 / 10 = het hele raster is 4 vakjes breed en 10 vakjes hoog,
+   dus elk vakje is (bijna) een vierkant. Elke foto vult zijn vakje(s) volledig.
+   Foto's bijzetten? Pas het aantal rijen en de aspect-ratio samen aan. */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    grid-auto-flow: dense; /* (extra) kleine foto's vullen de gaten naast de grote op */
+    gap: 0.8rem;
+    aspect-ratio: 4 / 10; /* (extra) */
+}
+
+/* Kaartje: foto-knop (opent de lightbox) + tekst die verschijnt bij hover */
+.card {
+    position: relative; /* alles in het kaartje ligt er absoluut in (les 6) */
+    overflow: hidden; /* de ingezoomde foto blijft binnen het kader */
+    background-color: #f1efea;
+}
+
+/* De knop ligt over het hele kaartje: klik op de foto = groot bekijken */
+.card__open {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    cursor: zoom-in;
+}
+
+/* Het kader en de foto vullen het hele kaartje */
+.card__media,
+.card__media img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.card__media img {
+    object-fit: cover; /* (extra) foto vult het kader zonder te vervormen */
+    transition: transform 1.2s, filter 0.6s;
+}
+
+.card:hover .card__media img {
+    transform: scale(1.04);
+    filter: grayscale(0);
+}
+
+/* Tekst bij hover: onderaan de foto, wit op een zwart verloop.
+   Eerst onzichtbaar (opacity 0), bij hover of toetsenbordfocus zichtbaar. */
+.card__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 3.2rem 1.2rem 1.2rem;
+    background-image: linear-gradient(transparent, rgba(17, 18, 20, 0.85)); /* (extra) */
+    color: #faf9f6;
+    opacity: 0;
+    transform: translateY(0.8rem);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none; /* (extra) klikken gaat door naar de foto eronder */
+}
+
+.card:hover .card__info,
+.card:focus-within .card__info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card__categorie,
+.card__plaats {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.card__naam {
+    font-family: "Instrument Serif", "Times New Roman", serif;
+    font-size: 1.8rem;
+    line-height: 1.1;
+}
+
+.card--groot .card__naam {
+    font-size: 2.8rem;
+}
+
+.card--groot .card__info {
+    padding: 4.8rem 2rem 2rem;
+}
+
+
+/* ---------- Home: over ons ---------- */
+.about {
+    padding-top: 8rem;
+}
+
+.about__title {
+    margin-bottom: 2.4rem;
+    font-size: 2.8rem;
+}
+
+.about__tekst {
+    max-width: 60rem;
+}
+
+.about__tekst .btn {
+    margin-top: 0.8rem;
+}
+
+/* Het portfolio staat vlak na "over ons": minder witruimte ertussen (+ = next sibling, les 4) */
+.about + .section {
+    padding-top: 8rem;
+}
+
+/* De vormen: hoeveel kolommen breed en hoeveel rijen hoog (les 5) */
+.card--breed {
+    grid-column: span 2;
+}
+
+.card--hoog {
+    grid-row: span 2;
+}
+
+.card--groot {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+
+/* ---------- Lightbox: foto groot bekijken ---------- */
+/* position: fixed + z-index: ligt over de hele pagina (les 6) */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    padding: 2.4rem 2rem;
+    background-color: #faf9f6;
+}
+
+/* JavaScript voegt "open" toe om de lightbox te tonen */
+.lightbox.open {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 1.6rem;
+}
+
+.lightbox__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lightbox__bar .label {
+    margin: 0;
+}
+
+.lightbox__close {
+    margin: 0;
+    border: 0;
+    background-color: transparent;
+    color: #111214;
+    cursor: pointer;
+}
+
+.lightbox__stage {
+    display: grid;
+    grid-template-columns: 4.8rem 1fr 4.8rem;
+    align-items: center;
+    min-height: 0;
+}
+
+.lightbox__img {
+    height: 100%;
+    max-height: 100%;
+    margin: 0 auto;
+    object-fit: contain; /* (extra) volledige foto tonen */
+}
+
+.lightbox__btn {
+    height: 4.8rem;
+    border: 0.1rem solid #e2dfd8;
+    background-color: transparent;
+    font-family: "IBM Plex Mono", monospace;
+    cursor: pointer;
+}
+
+.lightbox__btn:hover {
+    border-color: #111214;
+}
+
+
+
+/* ---------- Begin van een subpagina ---------- */
+.page-intro {
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+}
+
+.page-intro__title {
+    font-size: 4.4rem;
+}
+
+.page-intro__slogan {
+    margin-top: 2.4rem;
+    color: #111214;
+    font-size: 2.8rem;
+}
+
+.page-intro__text {
+    max-width: 64rem;
+    margin-top: 2.4rem;
+    font-size: 1.8rem;
+}
+
+
+/* ---------- Service: tabs met per dienst info en foto's ---------- */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 3.2rem;
+    border-bottom: 0.1rem solid #e2dfd8;
+}
+
+.tab {
+    padding: 1.2rem 0;
+    border: 0;
+    border-bottom: 0.3rem solid transparent;
+    background-color: transparent;
+    color: #6c6c6c;
+    font-size: 1.6rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.tab:hover {
+    color: #111214;
+}
+
+/* De gekozen tab krijgt de class "actief" via JavaScript: zwart en onderlijnd */
+.tab.actief {
+    border-bottom-color: #111214;
+    color: #111214;
+}
+
+.tabpaneel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    padding: 4rem 0 8rem;
+}
+
+.tabpaneel__title {
+    margin-bottom: 1.6rem;
+    font-size: 3.2rem;
+}
+
+.tabpaneel__tagline {
+    font-size: 1.8rem;
+}
+
+.tabpaneel__cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+    margin: 3.2rem 0;
+}
+
+.tabpaneel__cols .label {
+    margin-bottom: 0.8rem;
+}
+
+/* Foto's van de dienst: 2 kolommen */
+.tabpaneel__fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+}
+
+.tabpaneel__fotos img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3; /* (extra) */
+    object-fit: cover; /* (extra) */
+}
+
+
+/* ---------- Formulieren: contact en offerte (forms, les 8) ---------- */
+.form {
+    max-width: 98rem;
+    padding-bottom: 8rem;
+}
+
+.form__group {
+    margin: 0;
+    padding: 2.4rem 0 4rem;
+    border: none;
+    border-top: 0.1rem solid #111214;
+}
+
+.form__group legend {
+    padding: 0;
+    margin-bottom: 2.4rem;
+}
+
+.form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+}
+
+/* Elk veld: label, invoer en foutmelding onder elkaar (flexbox in kolom) */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.field label, .field__label {
+    color: #111214;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+/* Attribuutselectors (les 8): enkel deze soorten velden */
+.field input[type=text],
+.field input[type=email],
+.field input[type=tel],
+.field input[type=date] {
+    padding: 1rem 0;
+    border: none;
+    border-bottom: 0.1rem solid #6c6c6c;
+    background-color: transparent;
+    color: #111214;
+    transition: border-color 0.2s;
+}
+
+.field input[type=date] {
+    max-width: 24rem;
+    margin-top: 1.2rem;
+}
+
+.field input[type=file] {
+    padding: 1.2rem;
+    border: 0.1rem dashed #6c6c6c;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.field textarea {
+    padding: 1.3rem;
+    border: 0.1rem solid #6c6c6c;
+    background-color: transparent;
+    resize: vertical;
+}
+
+.field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: #111214;
+    border-width: 0.2rem; /* dikkere zwarte lijn = dit veld is actief */
+}
+
+/* JavaScript zet de class "fout" op een veld dat niet klopt */
+.field .fout {
+    border-color: #111214;
+    border-bottom-width: 0.4rem; /* extra dikke onderlijn = dit veld klopt niet */
+}
+
+.field__error {
+    min-height: 1.2em;
+    margin: 0;
+    color: #111214;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.field__hint {
+    margin: 0;
+    color: #6c6c6c;
+    font-size: 1.3rem;
+}
+
+/* Radio buttons en checkboxes als knopjes */
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+/* De echte radio/checkbox ligt onzichtbaar over het knopje (position absolute) */
+.choice {
+    position: relative;
+    cursor: pointer;
+}
+
+.choice input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.choice span {
+    display: inline-block;
+    padding: 0.9rem 1.4rem;
+    border: 0.1rem solid #e2dfd8;
+    color: #111214;
+    font-size: 1.4rem;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.choice:hover span {
+    border-color: #111214;
+}
+
+/* Pseudo-class :checked + next sibling selector (les 4): aangevinkt = zwart */
+.choice input:checked + span {
+    border-color: #111214;
+    background-color: #111214;
+    color: #faf9f6;
+}
+
+.choice input:focus + span {
+    outline: 0.2rem solid #111214;
+    outline-offset: 0.2rem;
+}
+
+/* Rij met de verstuurknop: knop rechts, zoals in de schets */
+.form__submit {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2.4rem;
+    padding-top: 2.4rem;
+    border-top: 0.1rem solid #111214;
+}
+
+.form__status {
+    margin: 0;
+    color: #111214;
+    font-weight: 600;
+}
+
+.success {
+    max-width: 90rem;
+    padding: 4rem 0 8rem;
+    border-top: 0.1rem solid #111214;
+}
+
+.success h2 {
+    margin-bottom: 4rem;
+    font-size: 3.2rem;
+}
+
+
+/* ---------- Footer: logo | nummer, mail, btw, LinkedIn | offerte ---------- */
+.site-footer {
+    padding: 4.8rem 0;
+    border-top: 0.1rem solid #111214;
+}
+
+/* Mobiel: de drie blokken onder elkaar */
+.site-footer__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+}
+
+.site-footer__logo {
+    width: 15rem;
+}
+
+.site-footer__gegevens {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.site-footer__gegevens li {
+    padding: 0.4rem 0;
+}
+
+.site-footer__gegevens .label {
+    display: inline-block;
+    width: 9rem;
+    margin: 0;
+}
+
+.site-footer a {
+    color: #111214;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.site-footer .btn:hover {
+    text-decoration: none;
+}
+
+/* Offerteknop in de footer: wit met zwarte letters (en zwarte rand) */
+.site-footer .btn--solid {
+    background-color: #faf9f6;
+    color: #111214;
+}
+
+/* Hover: omgekeerd, zwart met witte letters */
+.site-footer .btn--solid:hover {
+    background-color: #111214;
+    color: #faf9f6;
+}
+
+
+/* ==========================================================
+   4. ANIMATIES (@keyframes, les 8)
+   ========================================================== */
+
+@keyframes opduiken {
+    0%   { opacity: 0; transform: translateY(1.6rem); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes knipperen {
+    0%   { opacity: 1; }
+    50%  { opacity: 0; }
+}
+
+
+/* ==========================================================
+   5. MEDIA QUERIES – mobile first, onderaan (les 6)
+   ========================================================== */
+
+/* Tablet: vanaf 600px breed */
+@media (min-width: 600px) {
+    .container {
+        padding: 0 3.2rem;
+    }
+
+    .hero__title {
+        font-size: 7vw;
+    }
+
+    .page-intro__title {
+        font-size: 7rem;
+    }
+
+    .section__title {
+        font-size: 3.2rem;
+    }
+
+    .tabpaneel__title,
+    .success h2 {
+        font-size: 4.4rem;
+    }
+
+    .page-intro__slogan {
+        font-size: 3.6rem;
+    }
+
+    .gallery {
+        gap: 1.2rem;
+    }
+
+    .tabpaneel__cols,
+    .form__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Volle breedte over beide kolommen: van lijn 1 tot lijn 3 (les 5) */
+    .field--full {
+        grid-column: 1 / 3;
+    }
+
+    /* Footer: drie kolommen, met een lijn tussen logo en gegevens */
+    .site-footer__inner {
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 4.8rem;
+    }
+
+    .site-footer__gegevens {
+        padding-left: 4.8rem;
+        border-left: 0.1rem solid #111214;
+    }
+}
+
+/* Desktop: vanaf 900px breed */
+@media (min-width: 900px) {
+    .container {
+        padding: 0 4.8rem;
+    }
+
+    .section {
+        padding-top: 14rem;
+        padding-bottom: 14rem;
+    }
+
+    .hero {
+        padding-top: 4.8rem;
+        padding-bottom: 4rem;
+    }
+
+    .page-intro {
+        padding-top: 14rem;
+    }
+
+    .hero__title {
+        font-size: 6.4vw;
+    }
+
+    .page-intro__title {
+        font-size: 10.4rem;
+    }
+
+    .section__title {
+        font-size: 4rem;
+    }
+
+    .tabpaneel__title,
+    .success h2 {
+        font-size: 5.6rem;
+    }
+
+    .page-intro__text,
+    .tabpaneel__tagline {
+        font-size: 2.2rem;
+    }
+
+    /* Header: menu altijd zichtbaar, knop "Menu" niet meer nodig */
+    .nav__toggle {
+        display: none;
+    }
+
+    /* nav vult de rest van de header: menu in het midden, offerteknop rechts */
+    .nav {
+        display: flex;
+        flex-grow: 1;
+        position: static;
+        justify-content: space-between;
+        align-items: center;
+        width: auto;
+        height: auto;
+        padding: 0 0 0 4rem;
+        background-color: transparent;
+    }
+
+    .nav__list {
+        flex-direction: row;
+        gap: 4rem;
+        margin: 0 auto;
+    }
+
+    .nav__link {
+        padding: 0.5rem 0;
+        font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        font-size: 1.3rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+    }
+
+    .nav__link:hover {
+        border-bottom: 0.1rem solid #111214;
+    }
+
+    .nav__cta {
+        padding: 1.1rem 1.8rem;
+    }
+
+    /* Accordeon: de foto's naast elkaar, de open foto wordt breder (flex-grow, les 9) */
+    .accordeon {
+        flex-direction: row;
+        height: 60vh; /* de foto's vullen een groot deel van het scherm, ook op een hoog scherm */
+    }
+
+    .accordeon__item,
+    .accordeon__item.open {
+        flex-grow: 1;
+        flex-basis: 0;
+        height: auto;
+    }
+
+    .accordeon__item.open {
+        flex-grow: 4;
+    }
+
+    /* Service: info links, foto's rechts */
+    .tabpaneel {
+        grid-template-columns: 1fr 1fr;
+        gap: 6.4rem;
+        padding-top: 6.4rem;
+    }
+
+    .section__title {
+        margin-bottom: 5.6rem;
+    }
+
+    /* Over ons: titel links, tekst rechts */
+    .about {
+        padding-top: 12rem;
+    }
+
+    .about__inhoud {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6.4rem;
+    }
+
+    .about__title {
+        font-size: 4rem;
+    }
+
+    .about + .section {
+        padding-top: 12rem;
+    }
+
+    /* Galerij: 8 smalle kolommen, asymmetrisch patroon van vierkanten en rechthoeken.
+       Zelfs de grootste foto (2x2) is maar een kwart van de breedte.
+       Vast raster van 8 x 5 vakjes: alle 23 foto's passen er precies in, zonder gaten. */
+    .gallery {
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+        grid-auto-flow: row; /* hier de volgorde van de HTML volgen, zo klopt het patroon */
+        gap: 1.6rem;
+        aspect-ratio: 8 / 5; /* (extra) 8 vakjes breed, 5 vakjes hoog */
+    }
+
+    .lightbox {
+        padding: 2.4rem 4.8rem;
+    }
+}
+
+/* Groot scherm: vanaf 1600px groeit ALLES mee met de breedte.
+   1rem = 0.625vw: bij 1600px is dat 10px (zoals nu), bij 2560px 16px.
+   Omdat alle maten in rem staan, schalen tekst, marges en kolommen samen mee. */
+@media (min-width: 1600px) {
+    :root {
+        font-size: 0.625vw;
+    }
+}
+
+/* Laag scherm (bv. laptop of gsm in liggende stand): minder witruimte in de hoogte */
+@media (max-height: 700px) {
+    .section {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+    }
+
+    .page-intro {
+        padding-top: 6rem;
+    }
+
+    .nav__list {
+        gap: 0.8rem;
+    }
+}
+
+/* (extra) Wie in het besturingssysteem minder beweging vraagt, krijgt geen animaties */
+@media (prefers-reduced-motion: reduce) {
+    /* !important is hier nodig: * is de zwakste selector en zou anders verliezen (cascade, les 2) */
+    *, *:before, *:after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

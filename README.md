@@ -1,19 +1,36 @@
 # DRONESS website
 
-Static website in HTML, CSS and TypeScript (Vite, multi-page). The design and code decisions are explained in [BESLISSINGEN.md](./BESLISSINGEN.md).
+Static website in plain HTML, CSS and JavaScript, written in the style of the Web Technology course (lessons 1–13). No build tools or npm needed.
 
 ## Getting started
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # typecheck + production build in dist/
-npm run preview    # serve dist/ locally
+Open `index.html` in Chrome (double-click it), or use the Live Server extension in VS Code.
+
+## Folder structure
+
+```
+index.html, diensten.html, contact.html, offerte.html   (layout follows "website demo.pdf")
+css/style.css        one external stylesheet for all pages (mobile first, media queries at the bottom)
+js/algemeen.js       on every page: mobile menu
+js/lightbox.js       view a portfolio photo full screen (home)
+js/home.js           typing slogan + photo accordion + portfolio clicks
+js/diensten.js       service tabs (Bouwvooruitgang, Vastgoed, Inspectie, Andere)
+js/formulier.js      shared form helpers (show/clear errors), used by contact + offerte
+js/contact.js        contact form validation
+js/offerte.js        quote form validation
+afbeeldingen/        logo, portfolio photos, service posters
 ```
 
-## Committing changes
+## Replacing content
+| What | Where |
+|---|---|
+| Contact details | Footer in every `.html` file + `contact.html` |
+| Services | `diensten.html` (one tab panel per service) + the accordion on `index.html` |
+| Portfolio photos | `afbeeldingen/portfolio/` + a `<button class="card">` in the portfolio section of `index.html` |
+| Colors | Palette in the comment at the top of `css/style.css` |
+| Contact and quote form | No server yet: the message is logged to the console (F12) |
 
-Run these commands from the repository root. Replace the example commit message with a short description of your changes.
+## Committing changes
 
 ```bash
 git status
@@ -22,21 +39,3 @@ git commit -m "Update the homepage slogan"
 git pull --rebase
 git push
 ```
-
-If Git says `nothing to commit`, there are no uncommitted changes; check `git status` to see whether your changes were already committed.
-
-## Pages
-- `index.html`: home (hero, selected work, services, approach, CTA)
-- `diensten.html`: one block per service, with a video and a quote button
-- `portfolio.html`: gallery with a filter and a lightbox
-- `contact.html`
-- `offerte.html`: quote form with validation
-
-## Replacing content
-| What | Where |
-|---|---|
-| Contact details | `src/config.ts` |
-| Services and videos | `src/data/services.ts` + `public/videos/` |
-| Portfolio photos | `public/images/portfolio/` + `src/data/portfolio.ts` |
-| Colors and fonts | `src/styles/tokens.css` |
-| Connect a backend | `.env` → `VITE_QUOTE_ENDPOINT=...` |

@@ -1,25 +1,105 @@
-<!doctype html>
-<html lang="nl-BE">
+<!DOCTYPE html>
+<html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact · Droness</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact · Droness</title>
+    <meta name="description" content="Stuur Droness een bericht.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono&family=Instrument+Serif&display=swap">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="contact">
-  <main>
-    <section class="page-intro container">
-      <p class="label">Contact</p>
-      <h1 class="serif page-intro__title">Laten we kennismaken.</h1>
-    </section>
-    <section class="container contact">
-      <div class="contact__lead">
-        <p>Voor een opdracht vraagt u best eerst een offerte aan. Zo hebben we meteen alle informatie. Daarna stellen we een kort Teams-gesprek voor om de details af te stemmen.</p>
-        <a class="btn btn--solid" href="/offerte.html">Offerte aanvragen</a>
-      </div>
-      <dl class="contact__list" id="contact-list"></dl>
-    </section>
-  </main>
-  <script type="module" src="/src/pages/contact.ts"></script>
+<body>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a href="index.html" class="site-header__logo">
+                <img src="afbeeldingen/logo/droness-logo.svg" alt="Droness, naar de homepagina">
+            </a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
+                <ul class="nav__list">
+                    <li><a href="index.html#portfolio" class="nav__link">Portfolio</a></li>
+                    <li><a href="diensten.html" class="nav__link">Service</a></li>
+                    <li><a href="contact.html" class="nav__link actief" aria-current="page">Contact</a></li>
+                </ul>
+                <a href="offerte.html" class="btn btn--solid nav__cta">Offerte aanvragen</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro container">
+            <h1 class="serif page-intro__title">Contact</h1>
+            <p class="serif page-intro__slogan">Jouw project op een hoger niveau.</p>
+        </section>
+
+        <section class="container">
+            <!-- Forms (les 8): elk veld heeft een name (voor het script) en een id (voor het label).
+                 novalidate: de browser controleert niets zelf, dat doet js/contact.js. -->
+            <form class="form" id="contact-form" action="#" method="POST" novalidate>
+                <div class="form__group">
+                    <div class="form__grid">
+                        <div class="field">
+                            <label for="voornaam">Naam *</label>
+                            <input type="text" id="voornaam" name="voornaam" autocomplete="given-name">
+                            <p class="field__error" id="voornaam-fout"></p>
+                        </div>
+                        <div class="field">
+                            <label for="achternaam">Achternaam *</label>
+                            <input type="text" id="achternaam" name="achternaam" autocomplete="family-name">
+                            <p class="field__error" id="achternaam-fout"></p>
+                        </div>
+                        <div class="field">
+                            <label for="telefoon">Nummer</label>
+                            <input type="tel" id="telefoon" name="telefoon" autocomplete="tel">
+                            <p class="field__error" id="telefoon-fout"></p>
+                        </div>
+                        <div class="field">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" autocomplete="email">
+                            <p class="field__error" id="email-fout"></p>
+                        </div>
+                        <div class="field field--full">
+                            <label for="bericht">Bericht *</label>
+                            <textarea id="bericht" name="bericht" rows="7"></textarea>
+                            <p class="field__error" id="bericht-fout"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form__submit">
+                    <p class="form__status" id="form-status"></p>
+                    <button class="btn btn--solid" type="submit">Versturen</button>
+                </div>
+            </form>
+
+            <!-- Bevestiging: verborgen tot het formulier goed verstuurd is -->
+            <div class="success verborgen" id="bevestiging">
+                <p class="label">Bericht ontvangen</p>
+                <h2 class="serif">Bedankt voor uw bericht. We antwoorden binnen twee werkdagen.</h2>
+                <a class="btn" href="index.html">Terug naar de homepagina</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <a href="index.html" class="site-footer__logo">
+                <img src="afbeeldingen/logo/droness-logo.svg" alt="Droness, naar de homepagina">
+            </a>
+            <ul class="site-footer__gegevens">
+                <li><span class="label">Nummer</span> <a href="tel:+32465447489">+32 465 44 74 89</a></li>
+                <li><span class="label">Mail</span> <a href="mailto:sapalosebastien@gmail.com">sapalosebastien@gmail.com</a></li>
+                <!-- Btw-nummer komt later: <li><span class="label">Btw</span> BE 0000.000.000</li> -->
+                <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/s%C3%A9bastien-sapalo-0b693a342" target="_blank" rel="noopener">Sébastien Sapalo</a></li>
+            </ul>
+            <a href="offerte.html" class="btn btn--solid">Offerte aanvragen</a>
+        </div>
+    </footer>
+
+    <script src="js/algemeen.js"></script>
+    <script src="js/formulier.js"></script>
+    <script src="js/contact.js"></script>
 </body>
 </html>

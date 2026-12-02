@@ -7,70 +7,71 @@ Dit document legt uit **wat** er gebouwd is en vooral **waarom**.
 | Bron | Wat ik heb overgenomen | Waarom |
 |---|---|---|
 | Logo DRONESS | Monochroom; labels en knoppen in hoofdletters met ruime letterafstand | De site moet aanvoelen als een verlengstuk van het logo |
-| ooda.eu | Warme off-white achtergrond (`#FAF9F6`), grote serif-titel met knipperende cursor, kleine mono-labels, horizontale strip met projecten | Dit was een van de sites die je het meest aantrokken. Die rust en dat redactionele gevoel horen bij beelden van hoge kwaliteit |
+| ooda.eu | Warme off-white achtergrond (`#FAF9F6`), grote serif-titel met knipperende cursor, kleine mono-labels, foto's in accordeonstijl (zwart-wit, kleur bij hover) | Dit was een van de sites die je het meest aantrokken. Die rust en dat redactionele gevoel horen bij beelden van hoge kwaliteit |
 | bovenbouw.be | Grote serif, veel wit, horizontaal door het werk scrollen met pijlen | Het werk staat centraal en de tekst blijft ondergeschikt |
 | bogdan.design | Weinig tekst, beeld als inhoud | Hetzelfde principe: beelden verkopen, tekst ondersteunt |
 | vooruitzicht.be | Hoekige knoppen in hoofdletters, een duidelijke afspraak- of offerte-CTA, een gestructureerd formulier | De site moet ook leads opleveren en niet alleen mooi zijn |
 | zeemeeuwdrone.be | Opbouw per dienst, vermelding "gecertificeerde piloot" | Dezelfde sector. Hun zwakte (geen offerteknop) lossen we op met een vaste CTA in de header |
 
-### Kleuren (`src/styles/tokens.css`)
+
+### Kleuren (palet bovenaan `css/style.css`)
 - Zwart, wit en grijs volgen het logo en alle referenties.
 - **Eén accent: `#FF4F00` (international orange).** Dat is de signaalkleur uit de luchtvaart en past dus bij drones. Op zwart-witfoto's springt ze er meteen uit.
 - Het accent wordt alleen gebruikt voor kleine dingen: de cursor in de hero, de puntjes bij labels, de actieve menulink, de hover op hoofdknoppen en de focusrand. Zo blijft het een accent en wordt het geen thema.
 - Het accent wordt nooit gebruikt voor lopende tekst. Oranje op lichte achtergrond heeft te weinig contrast om goed leesbaar te zijn (WCAG).
-- Een andere accentkleur kies je door **één variabele** (`--c-accent`) aan te passen.
+- Een andere accentkleur kies je door `#ff4f00` overal in `css/style.css` te vervangen (zoeken en vervangen in VS Code).
 
 ### Lettertypes
 - **Instrument Serif**: titels. Een gratis alternatief voor de serifs van OODA en Bovenbouw.
-- **Archivo (variabel)**: lopende tekst. Het font heeft een breedte-as, zodat knoppen en menu een bredere variant krijgen die op het DRONESS-woordmerk lijkt.
+- **Archivo**: lopende tekst en knoppen.
 - **IBM Plex Mono**: kleine labels, zoals bij OODA.
-- De fonts worden **lokaal** meegeleverd via npm (`@fontsource`) en niet via Google Fonts. Dat is sneller en de bezoeker maakt geen verbinding met Google. Dat is beter voor GDPR en er is geen cookiebanner voor nodig.
+- De fonts komen uit de cloud via **Google Fonts** (les 4, manier 1). Nadeel: de bezoeker maakt verbinding met Google (GDPR). Wil je dat vermijden, download de fonts dan en laad ze met `@font-face` (les 4, manier 2).
 
 ### Foto's in zwart-wit via CSS
 Alle beelden krijgen de class `.bw` (`filter: grayscale(1)`). Je kunt dus gewoon kleurfoto's uploaden en de site blijft consistent. Wil je later één foto in kleur tonen, haal dan bij die foto de class weg.
 
-## 2. Waarom HTML + CSS + TypeScript met Vite
+## 2. Werkwijze: zoals in de cursus Web Technology
 
-- **Vite** compileert TypeScript, laat de pagina live herladen tijdens het ontwikkelen en bouwt een geoptimaliseerde map `dist/`. Zonder Vite zou je zelf `tsc`, een lokale server en minificatie moeten regelen.
-- Het is een **multi-page**-site: elke pagina is een echt `.html`-bestand. Dat is eenvoudig, goed voor SEO en werkt zonder router.
-- React (Vite + React) en Angular gebruiken dezelfde soort tooling. De overstap is dus klein.
+De site volgt de werkwijze uit de lessen 1–13, zonder build tools:
 
-## 3. Structuur die klaar is voor React of Angular
+- **HTML = structuur, CSS = uiterlijk, JS = gedrag.** Alle inhoud (header, footer, diensten, portfolio) staat gewoon in de HTML. JavaScript zorgt enkel voor interactie.
+- **Eén externe stylesheet** (`css/style.css`), gelinkt in de `head` van elke pagina.
+- **rem-truc:** `:root { font-size: 62.5%; }`, dus 1rem = 10px. Alle maten staan in `rem`.
+- **`box-sizing: border-box`** op alle elementen.
+- **Mobile first:** eerst de stijlen voor smartphones, daarna `@media (min-width: 600px)` en `@media (min-width: 900px)` **onderaan** het bestand.
+- **Grid** voor layouts met rijen én kolommen, **flexbox** voor één rij (menu, knoppen, accordeon).
+- **JavaScript:** `let`, `querySelector`, `addEventListener`, en stylen via **`classList`** (voorkeur van de docent), nooit via `style`.
+- **Relatieve links** (`offerte.html`, `afbeeldingen/...`), zodat de site werkt door het bestand gewoon te openen in Chrome.
+- Wat niet in de cursus staat maar wel nodig was, is in de code gemarkeerd met **`(extra)`**.
+
+## 3. Structuur (volgens "website demo.pdf")
 
 ```
-src/
-  types.ts              ← domeinmodellen (Service, PortfolioItem, QuoteRequest)
-  config.ts             ← bedrijfsgegevens op één plek
-  data/                 ← inhoud (diensten, portfolio), los van de opmaak
-  services/             ← logica zonder DOM (validatie, offerte versturen)
-  components/           ← functies die een HTMLElement teruggeven = "componenten"
-  pages/                ← één entry-script per pagina
-  styles/               ← tokens, basis, componenten
+index.html      slogan, foto's in accordeonstijl, portfolio
+diensten.html   "Service": tabs Bouwvooruitgang, Vastgoed, Inspectie, Andere (info + foto's per dienst)
+contact.html    titel, slogan, contactformulier (naam, achternaam, nummer, e-mail, bericht)
+offerte.html    offerteformulier in 3 blokken
+css/style.css   alle opmaak
+js/             algemeen.js (elke pagina), home.js, lightbox.js, diensten.js, formulier.js, contact.js, offerte.js
+afbeeldingen/   logo/, portfolio/, diensten/
 ```
 
-| Nu (vanilla) | React | Angular |
-|---|---|---|
-| `Header(path)` geeft een element terug | `<Header path=... />` | `HeaderComponent` |
-| `h('a', {...}, ...)` | JSX | Template |
-| `data/services.ts` | Blijft identiek | Blijft identiek |
-| `types.ts` | Props / types | Interfaces |
-| `QuoteService` (interface) | Custom hook of API-module | `@Injectable() QuoteService` |
-| `validateQuote()` | Blijft identiek | Blijft identiek (of Reactive Forms validators) |
-| `tokens.css` | Blijft identiek | Blijft identiek |
+- **Header** op elke pagina: logo | Service, Contact | knop "Offerte aanvragen".
+- **Footer** op elke pagina: logo | nummer, mail, btw, LinkedIn | knop "Offerte aanvragen".
+- **Geen aparte portfoliopagina** meer: het portfolio staat op de homepage, zoals in de schets.
 
-De belangrijkste regel is dat **logica en data geen DOM aanraken**. Daardoor kopieer je `types.ts`, `data/`, `services/` en `styles/` bij de overstap bijna ongewijzigd. Alleen de componenten herschrijf je.
+## 4. Homepage
+- **Accordeon (zoals ooda.eu):** vier foto's naast elkaar in zwart-wit. De foto waar je over gaat (of op tikt) wordt breder en krijgt kleur. JavaScript zet de class `open`; CSS doet de rest met `flex-grow` en een `transition`. Op mobiel liggen de foto's onder elkaar.
+- **Zwart-wit met kleur:** ook de portfoliofoto's en de foto's op de servicepagina krijgen kleur bij hover.
+- Klik op een portfoliofoto om ze groot (in kleur) te bekijken in de lightbox.
 
-## 4. Offerteformulier
+## 5. Formulieren
+- **Offerte** volgt de blokken uit de schets: *Over u* (naam, bedrijfsnaam, e-mail, telefoon), *Uw project* (dienst met aankruisvakjes, locatie, gewenste datum, eenmalig/terugkerend, levering) en *Details* (omschrijving, bestand).
+- **Slimme vragen:** "Eenmalig of terugkerend?" verschijnt enkel als Bouwvooruitgang aangevinkt is. De datumkiezer verschijnt enkel bij "Op een datum" (naast "Zo snel mogelijk" en "Flexibel").
+- **Vooraf aangevinkte dienst:** de knop op de servicepagina linkt naar `offerte.html?dienst=vastgoed`, enz. Inspectie valt onder "Extra services / andere".
+- De foutmeldingscode staat één keer in `js/formulier.js` en wordt door beide formulieren gebruikt.
+- **Er is nog geen backend.** Het bericht of de aanvraag wordt als object in de console getoond (F12 → Console). Een server aansluiten is een volgende stap; pas dan wordt ook het bestand echt verstuurd.
 
-- De vragen volgen jouw uitgangspunt: naam, e-mail, bedrijf, dienst en bericht. Daarnaast vraagt het formulier **wat** de klant nodig heeft (foto, video of beide), **waarvoor** (website, verkoop, werfdocumentatie, …), de locatie, de timing en een budgetindicatie. Met die context kun je een offerte maken zonder eerst nog vragen te moeten stellen.
-- **Slimme vraag:** kiest de klant "(Ver)bouw", dan verschijnt de vraag "Hoe vaak moeten we vliegen?". Die vraag is alleen bij werfopvolging relevant, en zo blijft het formulier kort voor de andere diensten.
-- **Vooraf ingevulde dienst:** "Offerte voor vastgoed" op de dienstenpagina linkt naar `offerte.html?dienst=vastgoed`.
-- **Geen kalenderboeking.** Zoals afgesproken stuurt de klant eerst een aanvraag met context, en daarna stel jij een Teams-gesprek voor. Dat staat ook in de werkwijze op de homepage.
-- **Er is nog geen backend.** `LocalQuoteService` slaat de aanvragen op in `localStorage` (testen kan via DevTools → Application → Local Storage). Een echte backend aansluiten doe je zo: maak `.env` aan met `VITE_QUOTE_ENDPOINT=https://jouw-api/quotes`, en dan wordt automatisch `HttpQuoteService` gebruikt. De rest van de code verandert niet.
-- **Toegankelijkheid:** foutmeldingen staan per veld met `aria-invalid` en `aria-describedby`, de focus springt naar het eerste foute veld en de bevestiging wordt voorgelezen.
-
-## 5. Overige keuzes
-- **Video per dienst:** in `data/services.ts` staat `video: null`. Zet er een pad in (bv. `/videos/vastgoed.mp4`) en de placeholder "Video volgt" wordt automatisch een videospeler. `preload="none"` zorgt ervoor dat de video's de pagina niet vertragen.
-- **Portfolio:** een selectie met filter. De filter staat in de URL, zodat je een link als `?filter=bouw` kunt delen. Klik op een foto om de lightbox te openen (native `<dialog>`, bediening met ← → en Esc).
-- **Animaties** zijn subtiel (fade-in bij scrollen, typing-effect, een langzaam draaiend icoon in de footer) en worden uitgeschakeld bij `prefers-reduced-motion`.
-- **Placeholders (TODO):** de beelden in `public/images` zijn gegenereerde voorbeelden, en de contactgegevens in `src/config.ts` zijn fictief.
+## 6. Overige keuzes
+- **Animaties** zijn subtiel (fade-in, typing-effect, accordeon) en worden uitgeschakeld bij `prefers-reduced-motion`.
+- **Placeholders (TODO):** de beelden in `afbeeldingen/` zijn gegenereerde voorbeelden (ook de inspectiefoto's), en de contactgegevens in de footer zijn fictief.
