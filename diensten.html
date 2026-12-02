@@ -23,7 +23,7 @@
                     <li><a href="diensten.html" class="nav__link actief" aria-current="page">Service</a></li>
                     <li><a href="contact.html" class="nav__link">Contact</a></li>
                 </ul>
-                <a href="offerte.html" class="btn btn--solid nav__cta">Offerte aanvragen</a>
+                <a href="offerte.html" class="nav__link">Offerte</a>
             </nav>
         </div>
     </header>
@@ -41,7 +41,9 @@
         </section>
 
         <section class="container">
-            <!-- Elk paneel: links info over de dienst, rechts foto's van de dienst -->
+            <!-- Elk paneel: links info over de dienst, rechts foto's van de dienst.
+             Foto toevoegen of weghalen: gewoon de <img> in .tabpaneel__fotos aanpassen.
+             js/diensten.js schikt de foto's zelf, ook bij 0, 1, 2 of 3 foto's of een foto die niet laadt. -->
             <article class="tabpaneel" id="bouwvooruitgang" role="tabpanel">
                 <div>
                     <h2 class="serif tabpaneel__title">Bouwvooruitgang</h2>
@@ -67,10 +69,7 @@
                     <a class="btn" href="offerte.html?dienst=bouwvooruitgang">Offerte voor bouwvooruitgang</a>
                 </div>
                 <div class="tabpaneel__fotos">
-                    <img class="bw" src="afbeeldingen/diensten/bouw-poster.jpg" alt="Werf vanuit de lucht" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p02.jpg" alt="Werfopvolging fase 2, Kapellen" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p10.jpg" alt="Nieuwbouw kantoor, Wommelgem" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p06.jpg" alt="Renovatie dak, Ekeren" loading="lazy">
+                    <!-- Nog geen werffoto's. Zet hier je <img>'s: zolang er geen zijn, toont js/diensten.js een melding. -->
                 </div>
             </article>
 
@@ -100,10 +99,10 @@
                     <a class="btn" href="offerte.html?dienst=vastgoed">Offerte voor vastgoed</a>
                 </div>
                 <div class="tabpaneel__fotos">
-                    <img class="bw" src="afbeeldingen/diensten/vastgoed-poster.jpg" alt="Woning en omgeving vanuit de lucht" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p01.jpg" alt="Woonproject, Antwerpen" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p03.jpg" alt="Villa in het groen, Brasschaat" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p09.jpg" alt="Kavel met bos, Essen" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p19.jpg" alt="Landhuis vanuit de lucht" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p07.jpg" alt="Kasteel vanuit de lucht" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p09.jpg" alt="Kasteel en park" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p01.jpg" alt="Eiland vanuit de lucht" loading="lazy">
                 </div>
             </article>
 
@@ -131,12 +130,9 @@
                     </div>
                     <a class="btn" href="offerte.html?dienst=andere">Offerte voor inspectie</a>
                 </div>
-                <!-- TODO: echte inspectiefoto's toevoegen, dit zijn voorbeeldbeelden -->
                 <div class="tabpaneel__fotos">
-                    <img class="bw" src="afbeeldingen/portfolio/p06.jpg" alt="Dak van dichtbij bekeken" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p07.jpg" alt="Appartementsgebouw vanuit de lucht" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p05.jpg" alt="Daken in de stad" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p08.jpg" alt="Dak van een hoeve" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p13.jpg" alt="Clubhuis van een tennisclub" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p20.jpg" alt="Clubhuis van een hockeyclub" loading="lazy">
                 </div>
             </article>
 
@@ -165,10 +161,9 @@
                     <a class="btn" href="offerte.html?dienst=andere">Offerte aanvragen</a>
                 </div>
                 <div class="tabpaneel__fotos">
-                    <img class="bw" src="afbeeldingen/diensten/architectuur-poster.jpg" alt="Gebouw vanuit de lucht" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p04.jpg" alt="Paviljoen, Schoten" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p05.jpg" alt="Stadsvernieuwing, Antwerpen" loading="lazy">
-                    <img class="bw" src="afbeeldingen/portfolio/p08.jpg" alt="Hoeve, Kalmthout" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p05.jpg" alt="Tribunes van een stadion" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p15.jpg" alt="Atletiekpiste met tribune" loading="lazy">
+                    <img class="bw" src="afbeeldingen/portfolio/p22.jpg" alt="Hockeyveld van boven" loading="lazy">
                 </div>
             </article>
         </section>
