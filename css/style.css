@@ -44,7 +44,7 @@ body {
     padding-top: 7.2rem; /* ruimte voor de vaste (fixed) header */
     background-color: #faf9f6;
     color: #3f4144;
-    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-family:"Syne";
     font-size: 1.7rem;
     line-height: 1.6;
 
@@ -80,12 +80,18 @@ a {
 
 /* Best practice uit les 8: formulieren krijgen hetzelfde lettertype */
 button, input, select, textarea {
-    font-family: inherit;
+    font-family: serif;
     font-size: 100%;
     color: inherit;
 }
 
+/* Geen kader meer bij klikken met de muis... */
 a:focus, button:focus {
+    outline: none;
+}
+
+/* ...maar wel bij navigeren met het toetsenbord (Tab), voor de toegankelijkheid */
+a:focus-visible, button:focus-visible {
     outline: 0.2rem solid #111214;
     outline-offset: 0.3rem;
 }
@@ -108,7 +114,7 @@ a:focus, button:focus {
 }
 
 .serif {
-    font-family: "Instrument Serif", "Times New Roman", serif;
+    font-family: "Syne";
     font-weight: 400;
     letter-spacing: -0.01em;
 }
@@ -117,7 +123,7 @@ a:focus, button:focus {
 .label {
     margin: 0 0 1.6rem;
     color: #6c6c6c;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "serif";
     font-size: 1.2rem;
     font-weight: 400;
     text-transform: uppercase;
@@ -285,7 +291,7 @@ a:focus, button:focus {
 
 .nav__link {
     color: #111214;
-    font-family: "Instrument Serif", "Times New Roman", serif;
+    font-family: ""Instrument Serif", "Times New Roman", serif";
     font-size: 4rem;
     text-decoration: none;
 }
@@ -306,29 +312,23 @@ a:focus, button:focus {
 
 .hero__title {
     margin: 0;
-    padding-top: 0.7em; /* ruimte voor het deel dat hoger staat */
-    font-size: 9vw; /* vw = % van de schermbreedte: de slogan past altijd op het scherm */
+    padding-top: 0.5em; /* ruimte voor het deel dat hoger staat */
+    font-size: 4.6vw; /* vw = % van de schermbreedte: zo past de hele slogan op elk scherm op één lijn */
+    white-space: nowrap; /* (extra) de tekst mag nooit naar een volgende regel springen */
+    font-family: "Syne", Arial, sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    word-spacing: 0rem; /* minder ruimte tussen de woorden */
+    color: #111214;
 }
 
-/* "op een hoger niveau." staat letterlijk iets hoger (position relative, les 6) */
+/* "op een hoger niveau." staat letterlijk iets hoger (position relative, les 6),
+   maar blijft op dezelfde regel */
 .hero__hoger {
     position: relative;
-    top: -0.55em;
+    top: -0.4em;
 }
-
-/* Knipperende cursor na de getypte tekst */
-.caret {
-    display: inline-block;
-    width: 0.02em;
-    height: 0.85em;
-    margin-left: 0.06em;
-    background-color: black;
-    animation-name: knipperen;
-    animation-duration: 1s;
-    animation-timing-function: steps(1);
-    animation-iteration-count: infinite;
-}
-
 
 /* ---------- Home: foto's in accordeonstijl (zoals ooda.eu) ---------- */
 /* Mobiel: de foto's liggen onder elkaar, de open foto is hoger */
@@ -414,6 +414,7 @@ a:focus, button:focus {
     left: 0;
     width: 100%;
     height: 100%;
+    
 }
 
 .card__media img {
@@ -437,9 +438,8 @@ a:focus, button:focus {
     left: 0;
     bottom: 0;
     width: 100%;
-    padding: 3.2rem 1.2rem 1.2rem;
-    background-image: linear-gradient(transparent, rgba(17, 18, 20, 0.85)); /* (extra) */
-    color: #faf9f6;
+    padding: 2vh;
+background-color: #f1efea;    color: #111214;
     opacity: 0;
     transform: translateY(0.8rem);
     transition: opacity 0.3s, transform 0.3s;
@@ -461,7 +461,7 @@ a:focus, button:focus {
 }
 
 .card__naam {
-    font-family: "Instrument Serif", "Times New Roman", serif;
+    font-family: "Syne", Arial, sans-serif; /* zelfde lettertype als de slogan */
     font-size: 1.8rem;
     line-height: 1.1;
 }
@@ -483,10 +483,18 @@ a:focus, button:focus {
 .about__title {
     margin-bottom: 2.4rem;
     font-size: 2.8rem;
+    /* Zelfde lettertype en stijl als de slogan bovenaan */
+    font-family: "Syne", Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
 .about__tekst {
     max-width: 60rem;
+}
+/* Leesbare tekst: hetzelfde lettertype als vroeger voor gewone tekst */
+.about__tekst p {
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 
 .about__tekst .btn {
@@ -570,7 +578,6 @@ a:focus, button:focus {
     height: 4.8rem;
     border: 0.1rem solid #e2dfd8;
     background-color: transparent;
-    font-family: "IBM Plex Mono", monospace;
     cursor: pointer;
 }
 
@@ -698,6 +705,44 @@ a:focus, button:focus {
 .form {
     max-width: 98rem;
     padding-bottom: 8rem;
+}
+
+/* Contactpagina: een kleiner formulier, met de titel in het midden van de pagina */
+.contact-pagina main .container {
+    max-width: 56rem; /* smalle kolom; margin 0 auto van .container zet ze in het midden */
+}
+
+.contact-pagina .form {
+    max-width: none; /* even breed als de kolom */
+    font-size: 1.5rem;
+}
+
+.contact-pagina .form__grid {
+    gap: 2rem 4rem; /* ruimte tussen de velden (rij, kolom) */
+}
+
+.contact-pagina .field label {
+    font-family: "Times New Roman", serif; /* het lettertype dat er eerst stond */
+    font-size: 1.6rem; /* iets groter: Naam, Achternaam, ... */
+}
+
+/* Knop "Versturen": wit met zwarte letters en rand, zoals de offerteknop in de footer */
+.contact-pagina .form .btn--solid {
+    background-color: #faf9f6;
+    color: #111214;
+}
+
+/* Hover: omgekeerd, zwart met witte letters */
+.contact-pagina .form .btn--solid:hover {
+    background-color: #111214;
+    color: #faf9f6;
+}
+
+/* Titel "Contact" in hetzelfde lettertype als de slogan op de homepagina */
+.contact-pagina .page-intro__title {
+    font-family: "Syne", Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
 .form__group {
@@ -871,6 +916,11 @@ a:focus, button:focus {
 .site-footer {
     padding: 4.8rem 0;
     border-top: 0.1rem solid #111214;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; /* zoals vroeger */
+}
+
+.site-footer .label {
+    font-family: "IBM Plex Mono", monospace;
 }
 
 /* Mobiel: de drie blokken onder elkaar */
@@ -935,11 +985,6 @@ a:focus, button:focus {
     100% { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes knipperen {
-    0%   { opacity: 1; }
-    50%  { opacity: 0; }
-}
-
 
 /* ==========================================================
    5. MEDIA QUERIES – mobile first, onderaan (les 6)
@@ -949,10 +994,6 @@ a:focus, button:focus {
 @media (min-width: 600px) {
     .container {
         padding: 0 3.2rem;
-    }
-
-    .hero__title {
-        font-size: 7vw;
     }
 
     .page-intro__title {
@@ -1017,10 +1058,6 @@ a:focus, button:focus {
 
     .page-intro {
         padding-top: 14rem;
-    }
-
-    .hero__title {
-        font-size: 6.4vw;
     }
 
     .page-intro__title {
@@ -1163,6 +1200,76 @@ a:focus, button:focus {
 
     .nav__list {
         gap: 0.8rem;
+    }
+}
+
+/* Contactpagina op een groot scherm: formulier links, footer rechts ernaast (flexbox, les 9) */
+@media (min-width: 900px) {
+    .contact-pagina {
+        flex-direction: row; /* main en footer naast elkaar i.p.v. onder elkaar */
+    }
+
+    /* Het formulier staat in het midden van main: evenveel ruimte boven, onder, links en rechts */
+    .contact-pagina main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* verticaal in het midden */
+        padding: 3.2rem 0; /* compact: alles past zonder scrollen */
+    }
+
+    .contact-pagina .page-intro {
+        padding-top: 0;
+        padding-bottom: 2.4rem;
+    }
+
+    .contact-pagina .page-intro__title {
+        font-size: 5rem;
+    }
+
+    .contact-pagina .form {
+        padding-bottom: 0;
+    }
+
+    .contact-pagina .form__group {
+        padding-top: 2.4rem;
+        padding-bottom: 2.4rem;
+    }
+
+    .contact-pagina .site-footer {
+        flex-shrink: 0;
+        width: 42rem;
+        padding: 4rem; /* compact: de zijbalk past ook zonder scrollen */
+        border-top: 0;
+        border-left: 0.1rem solid #111214;
+    }
+
+    /* In de smalle kolom: logo, gegevens en knop onder elkaar */
+    .contact-pagina .site-footer__inner {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 3.2rem; /* ruimte tussen de gegevens en de knop */
+    }
+
+    .contact-pagina .site-footer__gegevens {
+        padding-left: 0;
+        border-left: 0;
+        overflow-wrap: anywhere; /* het lange e-mailadres mag afbreken */
+    }
+
+    /* Wat meer ruimte tussen de gegevens: label boven, waarde eronder */
+    .contact-pagina .site-footer__gegevens li {
+        padding: 1.4rem 0;
+        border-bottom: 0.1rem solid #e2dfd8;
+    }
+
+    .contact-pagina .site-footer__gegevens .label {
+        display: block;
+        width: auto;
+        margin-bottom: 0.8rem;
+    }
+
+    .contact-pagina .site-footer .btn {
+        justify-self: start; /* knop niet over de volle breedte */
     }
 }
 

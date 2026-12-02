@@ -6,10 +6,11 @@
     <title>Contact · Droness</title>
     <meta name="description" content="Stuur Droness een bericht.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono&family=Instrument+Serif&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono&family=Syne:wght@600&family=Instrument+Serif&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<!-- class "contact-pagina": op een groot scherm staat de footer rechts naast het formulier -->
+<body class="contact-pagina">
 
     <header class="site-header">
         <div class="container site-header__inner">
@@ -30,9 +31,7 @@
 
     <main>
         <section class="page-intro container">
-            <h1 class="serif page-intro__title">Contact</h1>
-            <p class="serif page-intro__slogan">Jouw project op een hoger niveau.</p>
-        </section>
+            <h1 class="serif page-intro__title">Contact</h1>        </section>
 
         <section class="container">
             <!-- Forms (les 8): elk veld heeft een name (voor het script) en een id (voor het label).
@@ -62,7 +61,7 @@
                         </div>
                         <div class="field field--full">
                             <label for="bericht">Bericht *</label>
-                            <textarea id="bericht" name="bericht" rows="7"></textarea>
+                            <textarea id="bericht" name="bericht" rows="3"></textarea>
                             <p class="field__error" id="bericht-fout"></p>
                         </div>
                     </div>
@@ -85,14 +84,13 @@
 
     <footer class="site-footer">
         <div class="container site-footer__inner">
-            <a href="index.html" class="site-footer__logo">
-                <img src="afbeeldingen/logo/droness-logo.svg" alt="Droness, naar de homepagina">
-            </a>
+            <!-- Geen logo hier: op de contactpagina staat de footer als zijbalk rechts -->
             <ul class="site-footer__gegevens">
+                <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/s%C3%A9bastien-sapalo-0b693a342" target="_blank" rel="noopener">Sébastien Sapalo</a></li>
                 <li><span class="label">Nummer</span> <a href="tel:+32465447489">+32 465 44 74 89</a></li>
                 <li><span class="label">Mail</span> <a href="mailto:sapalosebastien@gmail.com">sapalosebastien@gmail.com</a></li>
                 <!-- Btw-nummer komt later: <li><span class="label">Btw</span> BE 0000.000.000</li> -->
-                <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/s%C3%A9bastien-sapalo-0b693a342" target="_blank" rel="noopener">Sébastien Sapalo</a></li>
+                <li><span class="label">Locatie</span> 2930 Brasschaat, België</li>
             </ul>
             <a href="offerte.html" class="btn btn--solid">Offerte aanvragen</a>
         </div>

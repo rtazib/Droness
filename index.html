@@ -12,7 +12,7 @@
     <!-- Web fonts uit de cloud: Google Fonts (les 4) -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono&family=Instrument+Serif&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600&family=Instrument+Serif&display=swap"
     />
     <!-- Externe stylesheet (les 2) -->
     <link rel="stylesheet" href="css/style.css" />
@@ -50,20 +50,20 @@
       <section class="hero container">
         <h1 class="hero__title serif">
           <!-- JavaScript typt eerst deel 1, daarna deel 2 (letter per letter) -->
-          <!-- Deel 2 staat in .hero__hoger: iets hoger, "op een hoger niveau" -->
+          <!-- Deel 2 staat in .hero__hoger: iets hoger, op dezelfde regel -->
           <span id="getypt-1" data-tekst="Jouw project">Jouw project</span>
           <span class="hero__hoger"
             ><span id="getypt-2" data-tekst="op een hoger niveau."
               >op een hoger niveau.</span
             ></span
-          ><span class="caret" aria-hidden="true"></span>
+          >
         </h1>
       </section>
 
       <!-- 2. Foto's in accordeonstijl: zwart-wit, de open foto in kleur (js/home.js) -->
       <section class="container opduiken" aria-label="Onze diensten in beeld">
         <div class="accordeon">
-          <div class="accordeon__item open">
+          <div class="accordeon__item">
             <img
               src="afbeeldingen/diensten/angola-stadium.jpg"
               alt="Werf vanuit de lucht"
@@ -75,7 +75,8 @@
               alt="Woning en omgeving vanuit de lucht"
             />
           </div>
-          <div class="accordeon__item">
+          <!-- De derde foto staat open bij het laden van de pagina -->
+          <div class="accordeon__item open">
             <img
               src="afbeeldingen/diensten/dragons-01.jpg"
               alt="Dak van dichtbij bekeken"

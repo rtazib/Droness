@@ -6,8 +6,6 @@
 // De slogan bestaat uit twee delen: "Jouw project" en (iets hoger) "op een hoger niveau."
 let deel1 = document.querySelector("#getypt-1");
 let deel2 = document.querySelector("#getypt-2");
-let hoger = document.querySelector(".hero__hoger");
-let cursor = document.querySelector(".caret");
 
 let tekst1 = deel1.getAttribute("data-tekst"); // data-*-attribuut (les 13)
 let tekst2 = deel2.getAttribute("data-tekst");
@@ -20,8 +18,7 @@ function typVolgendeLetter() {
         // slice(0, x) = de eerste x tekens van de tekst (les 11)
         deel1.innerHTML = tekst1.slice(0, aantalLetters);
     } else {
-        // Deel 1 is klaar: de cursor verhuist mee naar het hogere deel
-        hoger.appendChild(cursor);
+        // Deel 1 is klaar: nu deel 2 typen
         deel2.innerHTML = tekst2.slice(0, aantalLetters - tekst1.length);
     }
 
